@@ -5,22 +5,21 @@ define(
     ],
     function ($, Component) {
         'use strict';
-        
+
         return Component.extend({
             getData: function () {
                 var parent = this._super(),
                     additionalData = null;
 
                 additionalData = {
-                    'payment_mode': 'CPT',
-                    'contract_id': this.isContractChecked()
+                    'payment_mode': 'CPT'
                 };
-                
+
                 return $.extend(true, parent, {
                     'additional_data': additionalData
                 });
             },
-            
+
             getMethodConfigData: function (field) {
                 return window.checkoutConfig['payment']['paylineWebPaymentCpt'][field];
             }
