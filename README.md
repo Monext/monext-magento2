@@ -40,7 +40,7 @@ You can also check [our documentation](https://docs.monext.fr/display/DT/Payment
 ## Installation
 
 ### Environment (Development, QA validation)
-* Magento version: 2.4.7-p3, 2.4.6-p3
+* Magento version: 2.4.9, 2.4.8
 
 ### Installation process
 
