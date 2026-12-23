@@ -14,17 +14,15 @@ class Cpt extends AbstractDoWebPaymentType
      */
     public function getData(&$data)
     {
+        $usedContracts = $this->contractManagement->getUsedContracts();
+        $data['payment']['contractNumber'] = $usedContracts->getFirstItem()->getNumber();
+        $data['contracts'] = $usedContracts->getColumnValues('number');
+
         $integrationType = $this->scopeConfig->getValue('payment/' . static::PAYMENT_METHOD . '/integration_type',
             \Magento\Store\Model\ScopeInterface::SCOPE_STORE);
         if ($integrationType == PaylineApiConstants::INTEGRATION_TYPE_REDIRECT) {
-            $paymentAdditionalInformation = $this->getPayment()->getAdditionalInformation();
-            $data['payment']['contractNumber'] = $paymentAdditionalInformation['contract_number'];
-            $data['contracts'] = [$paymentAdditionalInformation['contract_number']];
             $this->prepareRedirectUrls($data);
         } elseif ($integrationType == PaylineApiConstants::INTEGRATION_TYPE_WIDGET) {
-            $usedContracts = $this->contractManagement->getUsedContracts();
-            $data['payment']['contractNumber'] = $usedContracts->getFirstItem()->getNumber();
-            $data['contracts'] = $usedContracts->getColumnValues('number');
             $this->prepareWidgetUrls($data);
         }
     }

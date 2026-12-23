@@ -10,11 +10,11 @@
         <!-- ko foreach: getRegion('messages') -->
         <!-- ko template: getTemplate() --><!-- /ko -->
         <!--/ko-->
-        
+
         <div>
             <span data-bind="i18n: 'You will be redirected on payline payment gateway after place order.'"></span>
         </div>
-        
+
         <!-- ko template: 'Monext_Payline/payment/payline-contracts' --><!-- /ko -->
 
         <div class="payment-method-billing-address">
@@ -27,7 +27,7 @@
                 <!-- ko template: getTemplate() --><!-- /ko -->
             <!--/ko-->
         </div>
-        
+
         <div class="actions-toolbar">
             <div class="primary">
                 <button class="action primary checkout"
@@ -45,4 +45,3 @@
         </div>
     </div>
 </div>
-        

@@ -1,5 +1,12 @@
 ## Changelog
 
+### 1.2.26 - 2026-12-22
+* Group payment methods in redirection configuration 
+
+#### Environment (Development, QA validation)
+Magento version: 2.4.9, 2.4.8
+
+
 ### 1.2.25 - 2026-05-09
 * Obfuscation of the secret_key field in the configuration.
 * Fix db_schema.xml error on duplicate wallet_id declaration

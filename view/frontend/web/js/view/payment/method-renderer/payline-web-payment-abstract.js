@@ -40,7 +40,6 @@ define(
                     this.widgetContainerId = 'payline-widget-container';
                     this.isPaymentWidgetMessageVisible = ko.observable(false);
                     this.isRetryCallPaymentWidgetButtonVisible = ko.observable(false);
-                    this.isContractChecked = ko.observable(-1);
                     this.flagPreventSaveCheckoutPaymentInformationFacade = this.getPaylinetokenQueryParam() ? true : false;
                     this.areMagentoInputsVisible = ko.observable(this.getPaylinetokenQueryParam() ? false : true);
 
@@ -66,7 +65,6 @@ define(
                     }
                 } else {
                     this.template = 'Monext_Payline/payment/payline-web-payment-redirect';
-                    this.isContractChecked = ko.observable(null);
                 }
             },
 
@@ -131,11 +129,6 @@ define(
             validate: function () {
                 var parentValidate = this._super();
                 var currentValidate = true;
-
-                if (!this.isContractChecked()) {
-                    this.messageContainer.addErrorMessage({'message' : $t('You must choose a card type.')});
-                    currentValidate = false;
-                }
 
                 return parentValidate && currentValidate;
             },
